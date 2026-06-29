@@ -1,0 +1,405 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Rolagem suave quando clicar no menu*/
+html {
+    scroll-behavior: smooth;
+}  
+
+body {
+    /* Define Helvetica como prioridade; Arial é o reserva comum */
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    /* background-color: #000; */
+    /* display: flex;
+    flex-direction: column;
+    overflow-x: hidden; */
+    padding-top: 60px; /* Adicionamos um preenchimento no topo igual à altura do cabeçalho */
+}
+
+.navbar {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    background: #000;  /*definir cor*/
+    color: #000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white; 
+    letter-spacing: -1px;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar ul li {
+    margin-left: 25px;
+}
+
+.navbar a {
+    color: white; 
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: gray; /* Brilha ao passar o mouse */
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: calc(90vh - 60px);  /*------*/
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.slide.active { opacity: 1; }
+
+/* FUNDO DO TEXTO (O GRADIENTE) */
+.overlay-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; /* Ocupa toda a largura inferior */
+    height: 50%; /* Altura do degradê */
+    display: flex;
+    align-items: flex-end; /* Alinha o conteúdo no fundo */
+    padding: 0 0 60px 40px; /* Margem esquerda e fundo */
+    
+    /* Gradiente: começa transparente e termina preto */
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    
+    /* Estado inicial: Quase invisível */
+    opacity: 0.7;
+    transition: opacity 0.5s ease;    
+}
+
+/* O CONTEÚDO DO TEXTO (QUE SOBE) */
+.text-content {
+    color: white;
+    transform: translateY(50px); /* Começa 50px para baixo (escondido) */
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.text-content h1 {
+    font-size: 3rem;
+    margin-bottom: 5px;
+    
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.slider-container:hover .overlay-text {
+    opacity: 1; /* O fundo escurece totalmente */
+}
+
+.slider-container:hover .text-content {
+    transform: translateY(0); /* O texto sobe para a posição original */
+}
+
+.intro-bar {
+    width: 100%;
+    background-color: white; /* Fundo preto para combinar com a navbar e slider */
+    color: #3b3b3b;
+    text-align: center;
+    padding: 20px 20px;
+    font-size: 0.9rem;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* SETAS */
+.arrow {
+    z-index: 100;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255,255,255,0.3);
+    color: white;
+    border: none;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.arrow:hover { background: rgba(85, 85, 85, 0.4); }
+.next { right: 0; }
+.prev { left: 0; }
+
+/* PARTE 2: DESTAQUE LADO A LADO */
+.highlight-section {
+    padding: 70px 80px;
+    background-color: white; 
+    display: flex;
+    justify-content: center;
+}
+
+.highlight-container {
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    gap: 50px; /* Espaço entre texto e imagem */
+}
+
+.highlight-text {
+    flex: 1;
+}
+
+.highlight-text h2 {
+    font-size: 2.5rem;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+.highlight-text p {
+    font-size: 1.1rem;
+    color: #3b3b3b;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-more {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-more:hover {
+    background: #ccc;
+}
+
+.highlight-image {
+    flex: 1;
+}
+
+.highlight-image img {
+    width: 80%;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+/* Efeito ao passar o mouse */
+.highlight-image img:hover {
+    /* Aumenta o tamanho em 5% */
+    transform: scale(1.12);
+    
+    /* Intensifica a sombra para dar profundidade (parecer que a imagem subiu) */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+}
+
+.content-section { background: white; color: #333; }
+
+/* PARTE 3: RODAPÉ (FINAL DO SITE) */
+.footer-section {
+    padding: 20px 20px;
+    background-color: #000;
+    color: #b7b7b7;  
+    text-align: center;
+    border-top: 1px solid #333;
+    font-size: 0.8rem;
+}
+
+.footer-content h2 {
+    font-size: 0.9rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+
+/* Estilos para a segunda seção de destaque */
+.highlight-text-2 {
+    background-color: white; 
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+
+/* SEÇÃO FIGURAS HISTÓRICAS */
+.historical-section {
+    padding: 60px 60px;  /*--------*/
+    background-color: white;
+    margin-bottom: 100px;
+}
+
+.section-title {
+    color: #000;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.accordion-container {
+    display: flex;
+    width: 100%;
+    height: 400px;
+    gap: 15px;
+}
+
+.accordion-item {
+    flex: 1; /* Todas começam com o mesmo tamanho */
+    position: relative;
+    background-size: cover;
+    background-position: center; /*55% 50% para ficar mais centralizado*/ 
+    filter: grayscale(100%); /* PRETO E BRANCO */
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow: hidden;
+}
+
+/* Quando o mouse passa, o item expande e os outros diminuem automaticamente */
+.accordion-item:hover {
+    flex: 3.5; /* Expande para o lado direito empurrando as outras */
+}
+
+/* SOBREPOSIÇÃO DE TEXTO NA EXPANSÃO */
+.accordion-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    opacity: 0; /* Escondido por padrão */
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.accordion-overlay h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.accordion-overlay p {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/* Mostra o texto apenas no item expandido */
+.accordion-item:hover .accordion-overlay {
+    opacity: 1;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .accordion-container {
+        flex-direction: column;
+        height: 800px;
+    }
+    .accordion-item:hover {
+        flex: none; /* Menos expansão no mobile */
+    }
+
+    /* Ajuste de Navbar para Mobile */
+    .navbar {
+        padding: 0 20px;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    /* Slider: Diminuir textos para não cobrir a tela toda */
+    .text-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .text-content p {
+        font-size: 0.9rem;
+    }
+
+    /* Seções de Destaque: Imagens em 100% no mobile */
+    .highlight-section {
+        padding: 40px 20px;
+    }
+
+    .highlight-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .highlight-image img {
+        width: 100%; /* Imagem ocupa a largura total no celular */
+    }
+
+    /* Inversão da seção 2 para o texto vir antes da imagem */
+    .highlight-text-2 .highlight-container {
+        flex-direction: column-reverse;
+    }
+
+    /* Accordion (Figuras Históricas): Ajuste de altura e filtros */
+    .historical-section {
+        padding: 40px 20px;
+    }
+
+    .accordion-container {
+        height: auto; /* Deixa os itens crescerem conforme o conteúdo */
+        flex-direction: column;
+    }
+
+    .accordion-item {
+        height: 200px; /* Altura fixa para cada card no mobile */
+        filter: grayscale(0%); /* Remove o P&B no mobile para facilitar a visão */
+        flex: none; 
+    }
+
+    .accordion-overlay {
+        opacity: 1; /* Texto sempre visível no mobile */
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 30%, transparent 100%);
+    }
+}
+
+/* RESPONSIVIDADE: Empilha em telas pequenas  - ja tem
+@media (max-width: 768px) {
+    .highlight-container {
+        flex-direction: column;
+        text-align: center;
+    }
+} */
+
+/* Inversão no mobile para o texto sempre ficar em cima da imagem se quiser - ja tem*/
+/* @media (max-width: 768px) {
+    .highlight-text-2 .highlight-container {
+        flex-direction: column-reverse; No celular, o texto aparece primeiro 
+    }
+} */
